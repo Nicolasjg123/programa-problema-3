@@ -8,14 +8,15 @@ inventario = [
     [105,"Maiz",5,24]
 ]
 
+print("///INVENTARIO///")
+print("-"*53)
+print(f"{'CODIGO':<12} | {'ARTICULO':^8} | {'STOCK ACTUAL':^12} | {'STOCK MINIMO':^12}")
 
-print(f"{'CODIGO':<12} | {'ARTICULO':^6} | {'STOCK ACTUAL':^6} | {'STOCK MINIMO':<12}")
-
-for fila in inventario:
-    print(f"{fila[0]:<12} | {fila[1]:^8} | {fila[2]:^12} | {fila[3]:^12}")
+for codigo, nombre, stock_actual, stock_minimo in inventario:
+    print(f"{codigo:<12} | {nombre:^8} | {stock_actual:^12} | {stock_minimo:^12}")
 
 
-def calculo(stock_actual, stock_minimo):
+def calcular_pedido(stock_actual, stock_minimo):
     if stock_actual < stock_minimo:
         return stock_minimo - stock_actual
     else: 
@@ -25,10 +26,10 @@ def cantidad_a_pedir():
     print("\n"*1)
     print("///LISTA DE PEDIDOS///")
     print("-"*42)
-    print(f"{'CODIGO':<12} | {'ARTICULO':^6} | {'CANTIDAD A PEDIR':<12}")
-    for fila in inventario:
-        resultado = calculo(fila[2],fila[3])
-        print(f"{fila[0]:<12} | {fila[1]:^8} | {resultado:^12}")
+    print(f"{'CODIGO':<12} | {'ARTICULO':^8} | {'CANTIDAD A PEDIR':^12}")
+    for codigo, nombre, stock_actual, stock_minimo in inventario:
+        unidades_a_pedir = calcular_pedido(stock_actual,stock_minimo)
+        print(f"{codigo:<12} | {nombre:^8} | {unidades_a_pedir:^12}")
         
 
 cantidad_a_pedir()
